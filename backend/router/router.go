@@ -10,11 +10,12 @@ import (
 )
 
 type Deps struct {
-	JWTSecret string
-	Courses   *handlers.CourseHandler
-	Users     *handlers.UserHandler
-	Entries   *handlers.EntryHandler
-	Feed      *handlers.FeedHandler
+	SupabaseURL        string
+	SupabaseServiceKey string
+	Courses            *handlers.CourseHandler
+	Users              *handlers.UserHandler
+	Entries            *handlers.EntryHandler
+	Feed               *handlers.FeedHandler
 }
 
 func New(d Deps) *gin.Engine {
@@ -47,7 +48,7 @@ func New(d Deps) *gin.Engine {
 	api.GET("/users/:id/following", d.Users.GetFollowing)
 
 	// ── Authenticated ───────────────────────────────────────
-	auth := api.Group("/", middleware.RequireAuth(d.JWTSecret))
+	auth := api.Group("/", middleware.RequireAuth(d.SupabaseURL, d.SupabaseServiceKey))
 
 	// Current user profile
 	auth.GET("/users/me", d.Users.GetMe)

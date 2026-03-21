@@ -44,11 +44,12 @@ func main() {
 
 	// Router
 	r := router.New(router.Deps{
-		JWTSecret: cfg.SupabaseJWTSecret,
-		Courses:   courseHandler,
-		Users:     userHandler,
-		Entries:   entryHandler,
-		Feed:      feedHandler,
+		SupabaseURL:        cfg.SupabaseURL,
+		SupabaseServiceKey: cfg.SupabaseServiceKey,
+		Courses:            courseHandler,
+		Users:              userHandler,
+		Entries:            entryHandler,
+		Feed:               feedHandler,
 	})
 
 	// Server

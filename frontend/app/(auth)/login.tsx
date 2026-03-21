@@ -1,9 +1,34 @@
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { useState } from 'react';
+import { View, Text, TextInput, TouchableOpacity, StyleSheet, ActivityIndicator, Alert } from 'react-native';
 import { useRouter } from 'expo-router';
 import { colors, fonts } from '../../constants/theme';
+import { useAuthStore } from '../../store/useAuthStore';
 
 export default function LoginScreen() {
+  const { signIn, signUp } = useAuthStore();
   const router = useRouter();
+  const [mode, setMode] = useState<'signin' | 'signup'>('signin');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [loading, setLoading] = useState(false);
+
+  const handleSubmit = async () => {
+    if (!email || !password) return;
+    setLoading(true);
+    try {
+      if (mode === 'signin') {
+        await signIn(email, password);
+        // _layout AuthGate will redirect to tabs
+      } else {
+        await signUp(email, password);
+        router.replace('/(auth)/onboarding');
+      }
+    } catch (err: any) {
+      Alert.alert('Error', err.message);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <View style={styles.container}>
@@ -12,24 +37,40 @@ export default function LoginScreen() {
         <Text style={styles.tagline}>Rate courses. Discover with friends.</Text>
       </View>
 
-      <View style={styles.actions}>
-        <TouchableOpacity
-          onPress={() => router.push('/(tabs)')}
-          style={styles.primaryBtn}
-        >
-          <Text style={styles.primaryBtnText}>Continue with Demo</Text>
+      <View style={styles.form}>
+        <TextInput
+          style={styles.input}
+          placeholder="Email"
+          placeholderTextColor={colors.gray.dark}
+          value={email}
+          onChangeText={setEmail}
+          autoCapitalize="none"
+          keyboardType="email-address"
+        />
+        <TextInput
+          style={styles.input}
+          placeholder="Password"
+          placeholderTextColor={colors.gray.dark}
+          value={password}
+          onChangeText={setPassword}
+          secureTextEntry
+        />
+
+        <TouchableOpacity style={styles.primaryBtn} onPress={handleSubmit} disabled={loading}>
+          {loading ? (
+            <ActivityIndicator color={colors.white} />
+          ) : (
+            <Text style={styles.primaryBtnText}>
+              {mode === 'signin' ? 'Sign In' : 'Create Account'}
+            </Text>
+          )}
         </TouchableOpacity>
 
-        <TouchableOpacity
-          onPress={() => router.push('/(auth)/onboarding')}
-          style={styles.secondaryBtn}
-        >
-          <Text style={styles.secondaryBtnText}>Take the Tour</Text>
+        <TouchableOpacity onPress={() => setMode(mode === 'signin' ? 'signup' : 'signin')}>
+          <Text style={styles.toggle}>
+            {mode === 'signin' ? "Don't have an account? Sign up" : 'Already have an account? Sign in'}
+          </Text>
         </TouchableOpacity>
-
-        <Text style={styles.disclaimer}>
-          No account required for demo
-        </Text>
       </View>
     </View>
   );
@@ -59,35 +100,34 @@ const styles = StyleSheet.create({
     color: colors.gray.dark,
     lineHeight: 26,
   },
-  actions: {
+  form: {
     gap: 12,
+  },
+  input: {
+    borderWidth: 1.5,
+    borderColor: colors.gray.light,
+    borderRadius: 14,
+    paddingVertical: 15,
+    paddingHorizontal: 16,
+    fontSize: 16,
+    color: colors.charcoal,
+    backgroundColor: colors.white,
   },
   primaryBtn: {
     backgroundColor: colors.green.primary,
     paddingVertical: 16,
     borderRadius: 14,
     alignItems: 'center',
+    marginTop: 4,
   },
   primaryBtnText: {
     fontSize: 16,
     fontWeight: '700',
     color: colors.white,
   },
-  secondaryBtn: {
-    borderWidth: 1.5,
-    borderColor: colors.green.primary,
-    paddingVertical: 15,
-    borderRadius: 14,
-    alignItems: 'center',
-  },
-  secondaryBtnText: {
-    fontSize: 16,
-    fontWeight: '600',
+  toggle: {
+    fontSize: 14,
     color: colors.green.primary,
-  },
-  disclaimer: {
-    fontSize: 12,
-    color: colors.gray.dark,
     textAlign: 'center',
     marginTop: 4,
   },
