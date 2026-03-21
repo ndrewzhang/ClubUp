@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
 import { Avatar } from '../ui/Avatar';
-import { colors } from '../../constants/theme';
+import { colors, fonts } from '../../constants/theme';
 import { User, TasteMatch } from '../../types';
 
 interface TasteCompatibilityProps {
@@ -10,81 +10,57 @@ interface TasteCompatibilityProps {
   onPress: () => void;
 }
 
-export const TasteCompatibility = ({
-  friend,
-  tasteMatch,
-  onPress,
-}: TasteCompatibilityProps) => {
-  const getCompatibilityLabel = (score: number) => {
-    if (score >= 85) return 'Perfect Match';
+export const TasteCompatibility = ({ friend, tasteMatch, onPress }: TasteCompatibilityProps) => {
+  const getLabel = (score: number) => {
+    if (score >= 85) return 'Twin Taste';
     if (score >= 75) return 'Great Match';
-    if (score >= 60) return 'Good Match';
-    return 'Similar Taste';
+    if (score >= 60) return 'Similar';
+    return 'Different';
+  };
+
+  const getScoreColor = (score: number) => {
+    if (score >= 80) return colors.green.primary;
+    if (score >= 65) return colors.green.light;
+    return colors.gray.dark;
   };
 
   return (
-    <TouchableOpacity onPress={onPress}>
+    <TouchableOpacity onPress={onPress} activeOpacity={0.8}>
       <View
         style={{
-          backgroundColor: colors.white,
-          borderRadius: 12,
-          padding: 12,
-          marginRight: 12,
-          width: 140,
+          flexDirection: 'row',
           alignItems: 'center',
-          shadowColor: '#000',
-          shadowOffset: { width: 0, height: 2 },
-          shadowOpacity: 0.1,
-          shadowRadius: 4,
-          elevation: 3,
+          backgroundColor: colors.white,
+          borderRadius: 14,
+          padding: 12,
+          marginRight: 10,
+          width: 204,
+          borderWidth: 1,
+          borderColor: colors.gray.light,
+          gap: 12,
         }}
       >
         <Avatar uri={friend.avatarUrl} size="md" />
-        <Text
-          style={{
-            fontSize: 12,
-            fontWeight: '700',
-            color: colors.charcoal,
-            marginTop: 8,
-            textAlign: 'center',
-          }}
-          numberOfLines={1}
-        >
-          {friend.displayName}
-        </Text>
-
-        <View
-          style={{
-            marginTop: 8,
-            alignItems: 'center',
-            justifyContent: 'center',
-            width: 60,
-            height: 60,
-            borderRadius: 30,
-            backgroundColor: colors.green.muted,
-          }}
-        >
+        <View style={{ flex: 1 }}>
           <Text
-            style={{
-              fontSize: 18,
-              fontWeight: '700',
-              color: colors.green.primary,
-            }}
+            style={{ fontSize: 14, fontWeight: '700', color: colors.charcoal }}
+            numberOfLines={1}
           >
-            {tasteMatch.compatibilityScore}%
+            {friend.displayName.split(' ')[0]}
+          </Text>
+          <Text style={{ fontSize: 11, color: colors.gray.dark, marginTop: 1 }}>
+            {getLabel(tasteMatch.compatibilityScore)}
           </Text>
         </View>
-
         <Text
           style={{
-            fontSize: 10,
-            color: colors.green.primary,
-            marginTop: 6,
-            textAlign: 'center',
-            fontWeight: '600',
+            fontSize: 22,
+            fontWeight: '700',
+            fontFamily: fonts.serif,
+            color: getScoreColor(tasteMatch.compatibilityScore),
           }}
         >
-          {getCompatibilityLabel(tasteMatch.compatibilityScore)}
+          {tasteMatch.compatibilityScore}%
         </Text>
       </View>
     </TouchableOpacity>

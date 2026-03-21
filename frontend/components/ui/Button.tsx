@@ -38,9 +38,9 @@ export const Button = ({
   };
 
   const textSizeStyles = {
-    sm: { fontSize: 12, fontWeight: '600' },
-    md: { fontSize: 16, fontWeight: '600' },
-    lg: { fontSize: 18, fontWeight: '600' },
+    sm: { fontSize: 12, fontWeight: '600' as const },
+    md: { fontSize: 16, fontWeight: '600' as const },
+    lg: { fontSize: 18, fontWeight: '600' as const },
   };
 
   return (

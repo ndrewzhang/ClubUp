@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(grep -r \"import.*from.*''''\" /c/Users/azhan/Code/ClubUp/frontend/app/course/[id].tsx)",
+      "Bash(grep:*)",
+      "Bash(where go:*)",
+      "Read(//usr/local/go/**)",
+      "Read(//c/Users/azhan/Code/ClubUp/frontend/$GOPATH/**)"
+    ]
+  }
+}

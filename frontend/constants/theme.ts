@@ -1,19 +1,26 @@
+import { Platform } from 'react-native';
+
 export const colors = {
   green: {
     primary: '#1B4332',
     light: '#40916C',
-    muted: '#D8F3DC',
+    muted: '#E8F5ED',
   },
   gold: '#C9A84C',
-  cream: '#FAF7F2',
-  charcoal: '#1C1C1E',
+  cream: '#F9F6F1',
+  charcoal: '#111111',
   gray: {
-    light: '#F2F2F7',
-    mid: '#C7C7CC',
-    dark: '#636366',
+    light: '#E8E8E8',
+    lighter: '#F4F4F4',
+    mid: '#C4C4C4',
+    dark: '#6B7280',
   },
   white: '#FFFFFF',
-  error: '#FF3B30',
+  error: '#EF4444',
+};
+
+export const fonts = {
+  serif: Platform.select({ ios: 'Georgia', android: 'serif', default: 'serif' }) as string,
 };
 
 export const spacing = {
@@ -33,34 +40,10 @@ export const borderRadius = {
 };
 
 export const typography = {
-  h1: {
-    fontSize: 32,
-    fontWeight: '700',
-    lineHeight: 40,
-  },
-  h2: {
-    fontSize: 28,
-    fontWeight: '600',
-    lineHeight: 36,
-  },
-  h3: {
-    fontSize: 24,
-    fontWeight: '600',
-    lineHeight: 32,
-  },
-  body: {
-    fontSize: 16,
-    fontWeight: '400',
-    lineHeight: 24,
-  },
-  bodySmall: {
-    fontSize: 14,
-    fontWeight: '400',
-    lineHeight: 20,
-  },
-  caption: {
-    fontSize: 12,
-    fontWeight: '400',
-    lineHeight: 16,
-  },
+  h1: { fontSize: 32, fontWeight: '700' as const, lineHeight: 40 },
+  h2: { fontSize: 24, fontWeight: '600' as const, lineHeight: 32 },
+  h3: { fontSize: 18, fontWeight: '600' as const, lineHeight: 26 },
+  body: { fontSize: 15, fontWeight: '400' as const, lineHeight: 22 },
+  bodySmall: { fontSize: 13, fontWeight: '400' as const, lineHeight: 19 },
+  caption: { fontSize: 11, fontWeight: '400' as const, lineHeight: 15 },
 };
